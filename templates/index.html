@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ election.title }} | RandomKing Clicks</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* Tight, Balanced 9:16 Vertical Container */
+        .tiktok-frame {
+            width: 360px;
+            height: 640px;
+            background: linear-gradient(160deg, #1a1a1a 0%, #000000 100%);
+            border: 2px solid #2f2f2f;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 20px 18px 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        .header-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+        .live-badge {
+            background-color: #fe2c55;
+            color: white;
+            font-weight: bold;
+            font-size: 11px;
+            padding: 4px 12px;
+            border-radius: 4px;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        /* Clear Election Date Card */
+        .date-card {
+            width: 100%;
+            background: rgba(37, 244, 238, 0.08);
+            border: 1px solid rgba(37, 244, 238, 0.35);
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+        .date-subtitle {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            color: #aaaaaa;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+        .election-date {
+            font-size: 15px;
+            font-weight: 900;
+            color: #25f4ee;
+            letter-spacing: 0.8px;
+        }
+        .election-time {
+            font-size: 11px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+        }
+        .time-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 16px 10px;
+            border-bottom: 3px solid #25f4ee;
+        }
+        .number {
+            font-size: 40px;
+            font-weight: 900;
+            display: block;
+            font-variant-numeric: tabular-nums;
+        }
+        .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #aaaaaa;
+            letter-spacing: 1px;
+            margin-top: 3px;
+            display: block;
+        }
+        /* Prominent News Ticker Above Footer */
+        .news-ticker-bar {
+            width: 100%;
+            height: 40px;
+            background-color: #fe2c55;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+        .ticker-tag {
+            background-color: #000000;
+            color: #25f4ee;
+            font-size: 11px;
+            font-weight: 900;
+            padding: 0 10px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            letter-spacing: 1px;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 100%;
+        }
+        .ticker-content {
+            display: inline-block;
+            padding-left: 100%;
+            font-size: 13px;
+            font-weight: 700;
+            color: #ffffff;
+            animation: scrollLeft 35s linear infinite;
+        }
+        .station-credit {
+            background-color: #000000;
+            color: #ffe600;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 900;
+            margin-right: 6px;
+        }
+        /* Ownership Watermark at Very Bottom */
+        .brand-footer {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid rgba(37, 244, 238, 0.25);
+        }
+        .brand-footer span {
+            color: #25f4ee;
+        }
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="tiktok-frame">
+    <div class="header-group">
+        <div class="live-badge">● LIVE COUNTDOWN</div>
+        <h1>{{ election.title }}</h1>
+        <div class="date-card">
+            <div class="date-subtitle">{{ election.subtitle }}</div>
+            <div class="election-date">📅 {{ election.date_display }}</div>
+            <div class="election-time">⏰ {{ election.time_display }}</div>
+        </div>
+    </div>
+    
+    <div class="timer-grid" id="countdown">
+        <div class="time-box">
+            <span class="number" id="days">00</span>
+            <span class="label">Days</span>
+        </div>
+        <div class="time-box">
+            <span class="number" id="hours">00</span>
+            <span class="label">Hours</span>
+        </div>
+        <div class="time-box">
+            <span class="number" id="minutes">00</span>
+            <span class="label">Minutes</span>
+        </div>
+        <div class="time-box">
+            <span class="number" id="seconds">00</span>
+            <span class="label">Seconds</span>
+        </div>
+    </div>
+
+    <div class="news-ticker-bar">
+        <div class="ticker-tag">LIVE FEED</div>
+        <div class="ticker-track">
+            <div class="ticker-content" id="news-feed">Loading latest headlines...</div>
+        </div>
+    </div>
+
+    <div class="brand-footer">Powered by <span>RandomKing Clicks</span></div>
+</div>
+
+<script>
+    const targetDate = new Date("{{ election.target_iso }}").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const distance = targetDate - now;
+
+        if (distance < 0) {
+            document.getElementById("countdown").innerHTML = "<h2>POLLS ARE OPEN!</h2>";
+            return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = String(days).padStart(2, '0');
+        document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+        document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+        document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    }
+
+    async function fetchLiveNews() {
+        try {
+            const response = await fetch("/api/news");
+            const data = await response.json();
+            if (data.headlines && data.headlines.length > 0) {
+                const formatted = data.headlines.map(item => {
+                    return item.replace(/^\[(.*?)\]\s*/, '<span class="station-credit">$1</span>');
+                }).join(" &nbsp;&nbsp;★&nbsp;&nbsp; ");
+
+                const tickerEl = document.getElementById("news-feed");
+                tickerEl.innerHTML = formatted;
+
+                // Faster scroll speed (~40% quicker than before)
+                const totalChars = data.headlines.join(" ").length;
+                const duration = Math.max(25, totalChars * 0.10);
+                tickerEl.style.animationDuration = duration + "s";
+            }
+        } catch (err) {
+            console.error("News fetch error:", err);
+        }
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    fetchLiveNews();
+    setInterval(fetchLiveNews, 60000);
+</script>
+
+</body>
+</html>
